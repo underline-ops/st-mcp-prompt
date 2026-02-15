@@ -1,0 +1,12 @@
+﻿{
+    "display_name": "MCP 提示词客户端",
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "author": "Codex",
+    "version": "1.0.0",
+    "auto_update": false,
+    "i18n": {
+        "zh-cn": "i18n/zh-cn.json"
+    }
+}

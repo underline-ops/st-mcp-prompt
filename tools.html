@@ -1,0 +1,106 @@
+﻿<div id="mcp_prompt_tools_popup" class="mcp_prompt_tools_popup">
+    <style>
+        .mcp_prompt_tools_popup .mcp_prompt_tools_header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_tools_actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_server_item {
+            border: 1px solid var(--border-color-primary);
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: var(--SmartThemeBlurTintColor);
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_server_top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_server_status {
+            font-size: 0.9em;
+            opacity: 0.85;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_server_status.connected {
+            color: var(--green70a);
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_server_status.disconnected {
+            color: var(--warning);
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_server_controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_tool_item {
+            border-left: 3px solid var(--SmartThemeQuoteColor);
+            margin: 6px 0;
+            padding-left: 8px;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_tool_schema {
+            margin-top: 4px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_add_server {
+            border-top: 1px solid var(--border-color-primary);
+            margin-top: 12px;
+            padding-top: 12px;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_form_row {
+            margin-bottom: 8px;
+        }
+        .mcp_prompt_tools_popup #mcp_prompt_server_config_input {
+            min-height: 160px;
+        }
+        .mcp_prompt_tools_popup .mcp_prompt_hint {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+    </style>
+
+    <div class="mcp_prompt_tools_header">
+        <h3>MCP 服务器管理</h3>
+        <div class="mcp_prompt_tools_actions">
+            <button id="mcp_prompt_refresh_tools_btn" class="menu_button">刷新全部工具</button>
+        </div>
+    </div>
+
+    <div id="mcp_prompt_servers_list"></div>
+
+    <div class="mcp_prompt_add_server">
+        <h4>添加 MCP 服务器</h4>
+        <div class="mcp_prompt_form_row">
+            <label for="mcp_prompt_server_name_input">服务器名称（可选）</label>
+            <input id="mcp_prompt_server_name_input" class="text_pole" type="text" placeholder="留空则自动从配置推断">
+        </div>
+        <div class="mcp_prompt_form_row">
+            <label for="mcp_prompt_server_config_input">服务器配置（JSON 或命令）</label>
+            <textarea id="mcp_prompt_server_config_input" class="text_pole" placeholder="粘贴 JSON 配置，或命令如 npx -y @modelcontextprotocol/server-brave-search"></textarea>
+        </div>
+        <div class="mcp_prompt_form_row">
+            <label class="checkbox_label" for="mcp_prompt_auto_start_input">
+                <span>添加后自动启动</span>
+                <input id="mcp_prompt_auto_start_input" type="checkbox" class="checkbox" checked>
+            </label>
+        </div>
+        <div class="mcp_prompt_form_row">
+            <button id="mcp_prompt_add_server_btn" class="menu_button">添加服务器</button>
+        </div>
+        <div class="mcp_prompt_hint">
+            支持 MCP JSON（mcpServers）格式和命令行格式。
+        </div>
+    </div>
+</div>

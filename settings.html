@@ -1,0 +1,82 @@
+﻿<div class="inline-drawer">
+    <div class="inline-drawer-toggle inline-drawer-header">
+        <b>MCP 提示词客户端</b>
+        <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
+    </div>
+    <div class="inline-drawer-content">
+        <div class="flex-container flexnowrap">
+            <label class="checkbox_label" for="mcp_prompt_enabled">
+                <span>启用 MCP 提示词客户端</span>
+                <input type="checkbox" id="mcp_prompt_enabled" class="checkbox">
+            </label>
+        </div>
+
+        <hr>
+
+        <div class="flex-container flexnowrap">
+            <label class="checkbox_label" for="mcp_prompt_injection_enabled">
+                <span>启用提示词注入</span>
+                <input type="checkbox" id="mcp_prompt_injection_enabled" class="checkbox">
+            </label>
+        </div>
+
+        <div>
+            <div>
+                <label for="mcp_prompt_template">提示词模板</label>
+            </div>
+            <textarea id="mcp_prompt_template" class="text_pole textarea_compact" rows="8" placeholder="带有 {{mcp_tools_list}} 占位符的提示词模板"></textarea>
+        </div>
+
+        <div>
+            <div>
+                <label for="mcp_prompt_regex">响应解析正则</label>
+            </div>
+            <textarea id="mcp_prompt_regex" class="text_pole textarea_compact" rows="3"></textarea>
+        </div>
+
+        <div class="flex-container flexnowrap">
+            <label for="mcp_prompt_position" class="flex1">注入位置</label>
+            <select id="mcp_prompt_position" class="text_pole widthNatural margin0">
+                <option value="deep_system">@D 系统</option>
+                <option value="deep_user">@D 用户</option>
+                <option value="deep_assistant">@D 助手</option>
+            </select>
+        </div>
+
+        <div class="flex-container flexnowrap">
+            <label for="mcp_prompt_depth" class="flex1">注入深度</label>
+            <input id="mcp_prompt_depth" class="text_pole widthUnset" type="number" min="0" max="200">
+        </div>
+
+        <hr>
+
+        <div class="flex-container flexnowrap">
+            <label for="mcp_prompt_feedback_mode" class="flex1">结果反馈模式</label>
+            <select id="mcp_prompt_feedback_mode" class="text_pole widthNatural margin0">
+                <option value="append">追加到当前消息</option>
+                <option value="inject">注入下一轮提示词</option>
+                <option value="both">两者都做</option>
+            </select>
+        </div>
+
+        <div class="flex-container flexnowrap">
+            <label for="mcp_prompt_result_depth" class="flex1">结果注入深度</label>
+            <input id="mcp_prompt_result_depth" class="text_pole widthUnset" type="number" min="0" max="200">
+        </div>
+
+        <div class="flex-container flexnowrap">
+            <label class="checkbox_label" for="mcp_prompt_strip_tags">
+                <span>移除工具标记</span>
+                <input type="checkbox" id="mcp_prompt_strip_tags" class="checkbox">
+            </label>
+        </div>
+
+        <hr>
+
+        <div class="flex-container flexnowrap flexGap5">
+            <button id="mcp_prompt_manage_servers_btn" class="menu_button">管理 MCP 服务器</button>
+            <button id="mcp_prompt_refresh_cache_btn" class="menu_button">刷新工具缓存</button>
+        </div>
+    </div>
+</div>
+
